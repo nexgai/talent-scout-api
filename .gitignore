@@ -1,0 +1,18 @@
+# Logs
+logs/
+*.log
+
+# Python bytecode
+*.pyc
+**/__pycache__/
+
+# Virtual environment
+venv/
+
+# dotenv environment variable files
+.env
+.env.*.local
+
+
+# Config files
+config.ini
