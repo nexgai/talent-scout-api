@@ -1,13 +1,16 @@
-
+import os
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
+from dotenv import load_dotenv
 from jose import jwt, JWTError
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
 
-# Configuration (In 2026, use environment variables!)
-SECRET_KEY = "WbljBVzSDJiuQ3s-HMJrKUnGMACB_YisIjx6DTaih00"
+load_dotenv()
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "")
+if len(SECRET_KEY.strip()) < 32:
+    raise RuntimeError("Set JWT_SECRET_KEY to a random secret of at least 32 characters")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 365
 
