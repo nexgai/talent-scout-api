@@ -11,7 +11,8 @@ venv/
 
 # dotenv environment variable files
 .env
-.env.*.local
+.env.*
+!.env.example
 
 
 # Config files
