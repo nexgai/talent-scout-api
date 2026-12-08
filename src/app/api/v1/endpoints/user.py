@@ -30,7 +30,9 @@ GEMINI_LLM = LLM(
 )
 
 # Use Env vars for DB URI; never hardcode credentials
-DB_URI = str(os.getenv("DATABASE_URL", "postgresql://myuser:mypassword@localhost:5432/talent_scout"))
+DB_URI = os.environ["DATABASE_URL"]
+if not DB_URI.strip():
+    raise RuntimeError("DATABASE_URL must be configured")
 DB_TOOL = NL2SQLTool(db_uri=DB_URI)
 
 def get_sql_analyst_agent() -> Agent:
