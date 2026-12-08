@@ -433,13 +433,7 @@ ORDER BY c.match_score DESC NULLS LAST, c.created_at DESC;
 
 -- CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- INSERT INTO admin_roles (username, email, password, position, department) 
--- VALUES 
---     ('Prity Padhy', 'priti.padhy@nexgai.com', crypt('1234', gen_salt('bf', 10)), 'CEO', 'Nexgai'),
---     ('Manikanta Bavirisetti', 'manikanta.bavirisetti@nexgai.com', crypt('1234', gen_salt('bf', 10)), 'Manager', 'IT'),
---     ('Maria Vargese', 'mariya.varghese@nexgai.com', crypt('1234', gen_salt('bf', 10)), 'HR', 'IT'),
---     ('Jigar Patel', 'jigar.patel@nexgai.com', crypt('1234', gen_salt('bf', 10)), 'Team Lead', 'IT'),
---     ('Jay Kamdar', 'jay.kamdar@nexgai.com', crypt('1234', gen_salt('bf', 10)), 'Senior Developer', 'IT');
+-- Provision administrators separately with unique passwords.
 
 
 -- INSERT INTO interview_questions
